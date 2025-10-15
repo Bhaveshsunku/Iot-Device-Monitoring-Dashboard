@@ -1,3 +1,11 @@
+## Publishing Docker image (optional)
+
+You can build a Docker image locally:
+```powershell
+docker build -t yourname/iot-monitoring:latest .
+```
+
+Or use the provided GitHub Actions workflow to build and publish to GitHub Container Registry. Create a repository secret named `CR_PAT` (a personal access token with `write:packages` and `read:packages` scopes) and the workflow will publish to `ghcr.io/<owner>/iot-monitoring` on push to `main`.
 # IoT Device Monitoring Dashboard
 
 This repository contains an Express + MongoDB + MQTT-based IoT device monitoring dashboard. It provides APIs to register users and devices, subscribe to MQTT topics, and store sensor data in MongoDB. A minimal dashboard is included under `public/` for local testing.
