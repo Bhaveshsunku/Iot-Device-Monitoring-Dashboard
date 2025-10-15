@@ -1,3 +1,33 @@
+# IoT Device Monitoring Dashboard (quick)
+
+Lightweight local steps to see the dashboard quickly:
+
+1) Start services with Docker Compose:
+
+```powershell
+docker-compose up --build -d
+```
+
+2) Open the dashboard in your browser:
+
+http://localhost:3000/
+
+3) Quick test flow:
+- Register a user: POST /api/auth/register
+- Create a device: POST /api/devices (use the returned mqttTopic)
+- Publish a message: `node .\scripts\publish-sample.js <topic> <type> <value> <unit>`
+
+Local development (no Docker):
+
+```powershell
+npm install
+# set env (PowerShell)
+$env:MONGO_URI='mongodb://localhost:27017/iot-monitoring'
+$env:MQTT_BROKER='mqtt://localhost:1883'
+npm start
+```
+
+That's it — this README is intentionally minimal so you can get running fast.
 ## Publishing Docker image (optional)
 
 You can build a Docker image locally:
