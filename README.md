@@ -1,4 +1,49 @@
-# IoT Device Monitoring System
+# IoT Device Monitoring Dashboard
+
+This repository contains an Express + MongoDB + MQTT-based IoT device monitoring dashboard. It provides APIs to register users and devices, subscribe to MQTT topics, and store sensor data in MongoDB. A minimal dashboard is included under `public/` for local testing.
+
+Quick start (with Docker Compose)
+
+1. Build and start services:
+
+```powershell
+docker-compose up --build -d
+```
+
+2. Open the dashboard:
+
+http://localhost:3000/
+
+3. Register a user (POST /api/auth/register), create a device (POST /api/devices) and publish MQTT messages to the device's `mqttTopic` to see data appear.
+
+Local development
+
+1. Install dependencies:
+
+```powershell
+npm install
+```
+
+2. Start services (MongoDB and MQTT broker required), then run:
+
+```powershell
+#$env:MONGO_URI='mongodb://localhost:27017/iot-monitoring'
+#$env:MQTT_BROKER='mqtt://localhost:1883'
+npm start
+```
+
+Test publisher
+
+Use the included helper to publish sample MQTT messages:
+
+```powershell
+# node .\scripts\publish-sample.js <topic> <type> <value> <unit>
+node .\scripts\publish-sample.js device/test temperature 23.5 C
+```
+
+License
+
+MIT — see LICENSE# IoT Device Monitoring System
 
 A secure IoT device monitoring system that allows users to register, authenticate, manage IoT devices, and visualize sensor data. This project demonstrates a complete DevOps lifecycle from requirements to Kubernetes deployment.
 
