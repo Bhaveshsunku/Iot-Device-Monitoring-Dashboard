@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iot-monitoring-app
+  labels:
+    app: iot-monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: iot-monitoring
+  template:
+    metadata:
+      labels:
+        app: iot-monitoring
+    spec:
+      containers:
+      - name: iot-monitoring
+        image: iot-monitoring:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3000
+        env:
+        - name: PORT
+          value: "3000"
+        - name: MONGO_URI
+          value: "mongodb://mongodb-service:27017/iot-monitoring"
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: iot-monitoring-secrets
+              key: jwt-secret
+        - name: MQTT_BROKER
+          value: "mqtt://mosquitto-service:1883"
+        resources:
+          limits:
+            cpu: "0.5"
+            memory: "512Mi"
+          requests:
+            cpu: "0.2"
+            memory: "256Mi"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5

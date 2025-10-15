@@ -1,0 +1,50 @@
+  # ...existing code...
+services:
+  # MongoDB Service
+  mongo:
+    image: mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - iot-network
+
+  # MQTT Broker (Mosquitto)
+  mqtt:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto-config:/mosquitto/config
+    networks:
+      - iot-network
+    command: "mosquitto -c /mosquitto/config/mosquitto.conf"
+
+  # IoT Monitoring Application
+  app:
+    build: .
+    container_name: iot-monitoring
+    depends_on:
+      - mongo
+      - mqtt
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - MONGO_URI=mongodb://mongo:27017/iot-monitoring
+      - JWT_SECRET=your_jwt_secret_key_here
+      - MQTT_BROKER=mqtt://mqtt:1883
+    networks:
+      - iot-network
+    restart: unless-stopped
+
+networks:
+  iot-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
